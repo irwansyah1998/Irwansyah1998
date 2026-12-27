@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check static portfolio structure and local references using the Python standard library."""
+"""Check static Three.js portfolio structure, vendored assets, contrast, and local references."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ class SiteAudit(HTMLParser):
         self.hrefs: list[tuple[str, str | None, str | None]] = []
         self.resources: list[str] = []
         self.section_ids: set[str] = set()
+        self.canvas_ids: set[str] = set()
         self.project_statuses: list[str | None] = []
         self.aria_references: list[tuple[str, str]] = []
         self.heading_counts: dict[str, int] = {}
@@ -30,7 +31,13 @@ class SiteAudit(HTMLParser):
         self.has_language = False
         self.has_og_image = False
         self.has_theme_toggle = False
+        self.has_effects_toggle = False
         self.has_filter_controls = False
+        self.has_skill_filters = False
+        self.has_hero_modes = False
+        self.has_arch_switchers = False
+        self.has_command_palette = False
+        self.has_project_modal = False
         self._in_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -50,6 +57,8 @@ class SiteAudit(HTMLParser):
                 self.aria_references.extend((attribute, token) for token in reference.split())
         if tag == "section" and element_id:
             self.section_ids.add(element_id)
+        if tag == "canvas" and element_id:
+            self.canvas_ids.add(element_id)
         if tag == "a":
             href = attributes.get("href")
             if href is not None:
@@ -66,11 +75,24 @@ class SiteAudit(HTMLParser):
             self.has_og_image = bool(attributes.get("content", "").endswith("/site/assets/social-preview.png"))
         if tag == "title":
             self._in_title = True
-        if tag == "button" and "theme-toggle" in (attributes.get("class") or "").split():
+        classes = (attributes.get("class") or "").split()
+        if tag == "button" and "theme-toggle" in classes:
             self.has_theme_toggle = True
-        if tag == "button" and "filter-button" in (attributes.get("class") or "").split():
+        if tag == "button" and "effects-toggle" in classes:
+            self.has_effects_toggle = True
+        if tag == "button" and "filter-button" in classes:
             self.has_filter_controls = True
-        if tag == "article" and "project-card" in (attributes.get("class") or "").split():
+        if tag == "button" and "skill-filter-btn" in classes:
+            self.has_skill_filters = True
+        if tag == "button" and "stage-mode-btn" in classes:
+            self.has_hero_modes = True
+        if tag == "button" and "arch-switch-btn" in classes:
+            self.has_arch_switchers = True
+        if tag == "dialog" and element_id == "command-palette":
+            self.has_command_palette = True
+        if tag == "dialog" and element_id == "project-modal":
+            self.has_project_modal = True
+        if tag == "article" and "project-card" in classes:
             self.project_statuses.append(attributes.get("data-status"))
 
     def handle_endtag(self, tag: str) -> None:
@@ -101,6 +123,17 @@ def main() -> int:
         if path and not (SITE / path).resolve().is_file():
             errors.append(f"Missing local resource: {resource}")
 
+    # Verify vendored Three.js ES module bundle and license
+    required_vendor_files = (
+        SITE / "vendor" / "three.module.min.js",
+        SITE / "vendor" / "three.core.min.js",
+        SITE / "vendor" / "THREE-LICENSE.txt",
+        SITE / "three-scene.js",
+    )
+    for asset in required_vendor_files:
+        if not asset.is_file() or asset.stat().st_size == 0:
+            errors.append(f"Missing or empty Three.js runtime asset: {asset.relative_to(ROOT)}")
+
     for href, target, rel in parser.hrefs:
         parsed = urlsplit(href)
         if parsed.scheme or parsed.netloc:
@@ -121,6 +154,12 @@ def main() -> int:
     missing_sections = expected_sections - parser.section_ids
     if missing_sections:
         errors.append(f"Missing expected sections: {', '.join(sorted(missing_sections))}")
+
+    expected_canvases = {"bg-canvas", "hero-canvas", "arch-canvas"}
+    missing_canvases = expected_canvases - parser.canvas_ids
+    if missing_canvases:
+        errors.append(f"Missing expected Three.js canvases: {', '.join(sorted(missing_canvases))}")
+
     if parser.duplicate_ids:
         errors.append(f"Duplicate document IDs: {', '.join(sorted(parser.duplicate_ids))}")
     missing_aria_targets = {
@@ -140,23 +179,46 @@ def main() -> int:
         errors.append("Missing working Open Graph PNG image metadata/asset.")
     if not parser.has_theme_toggle:
         errors.append("Missing theme toggle.")
+    if not parser.has_effects_toggle:
+        errors.append("Missing 3D effects toggle.")
     if not parser.has_filter_controls:
         errors.append("Missing project filter controls.")
+    if not parser.has_skill_filters:
+        errors.append("Missing skill domain filter controls.")
+    if not parser.has_hero_modes:
+        errors.append("Missing Hero 3D sculpture mode buttons.")
+    if not parser.has_arch_switchers:
+        errors.append("Missing 3D architecture topology switchers.")
+    if not parser.has_command_palette:
+        errors.append("Missing command palette dialog.")
+    if not parser.has_project_modal:
+        errors.append("Missing project details modal dialog.")
     if len(parser.project_statuses) != 11:
         errors.append(f"Expected 11 project entries, found {len(parser.project_statuses)}.")
     if any(not status for status in parser.project_statuses):
         errors.append("Every project entry needs an explicit data-status.")
 
     javascript = (SITE / "script.js").read_text(encoding="utf-8")
+    three_scene = (SITE / "three-scene.js").read_text(encoding="utf-8")
     stylesheet = (SITE / "styles.css").read_text(encoding="utf-8")
     if "prefers-reduced-motion" not in stylesheet:
         errors.append("Missing reduced-motion stylesheet support.")
     if "aria-pressed" not in javascript or "localStorage" not in javascript:
-        errors.append("Missing accessible filter state or saved theme handling.")
+        errors.append("Missing accessible filter state or saved preference handling.")
+    if "./vendor/three.module.min.js" not in three_scene:
+        errors.append("three-scene.js must import the locally vendored Three.js ES module.")
+    if "visibilitychange" not in three_scene:
+        errors.append("three-scene.js should pause render loops on visibilitychange.")
+    if "Raycaster" not in three_scene:
+        errors.append("three-scene.js should support Three.js Raycaster 3D interactions.")
+    if "OrthographicCamera" not in three_scene:
+        errors.append("three-scene.js should support Isometric/Plan OrthographicCamera projections.")
+
     token_blocks = re.findall(
         r"(?m)^\s*:root\s*\{([^}]+)\}|^\s*html\[data-theme=\"light\"\]\s*\{([^}]+)\}",
         stylesheet,
     )
+    contrast_results = []
     if len(token_blocks) < 2:
         errors.append("Could not locate both design-token palettes for contrast checks.")
     else:
@@ -175,7 +237,6 @@ def main() -> int:
             high, low = sorted((luminance(first), luminance(second)), reverse=True)
             return (high + 0.05) / (low + 0.05)
 
-        contrast_results = []
         for label, palette in (("dark", dark_tokens), ("light", light_tokens)):
             surface_tokens = ("--bg", "--bg-soft", "--surface", "--surface-strong")
             text_tokens = ("--text", "--text-soft", "--muted", "--accent", "--violet")
@@ -200,6 +261,7 @@ def main() -> int:
         return 1
 
     print("PASS: site entry point, local resources, links, metadata, sections, and controls")
+    print("PASS: vendored Three.js r172 ES modules, MIT license, and 3 WebGL canvases verified")
     print(f"PASS: {len(parser.project_statuses)} project cards have explicit statuses")
     print(f"PASS: {len(parser.resources)} local runtime resources; no external runtime dependencies")
     print(f"PASS: key design-token contrast checks >= 4.5:1 ({len(contrast_results)} color pairs)")

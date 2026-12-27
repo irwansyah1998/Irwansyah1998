@@ -21,11 +21,11 @@
 
 **Based in Jombang, East Java, Indonesia** · **GitHub:** [@irwansyah1998](https://github.com/irwansyah1998)
 
-> **Portfolio availability:** This repository contains the portfolio source, including the interactive website in [`site/`](site/). No public deployment or live website URL has been verified.
+> **Portfolio availability:** This repository contains the portfolio source, including the interactive Three.js 3D website in [`site/`](site/). No public deployment or live website URL has been verified.
 
 ## Profile
 
-I’m **Indra Gunawan Ardiansyah**, a full-stack developer interested in the systems behind useful software—from interfaces and APIs to data integrity, architecture, and the operations a system must support.
+I’m **Indra Gunawan Ardiansyah**, a full-stack developer interested in the systems behind useful software—from interfaces, interactive 3D web visualization, and APIs to data integrity, architecture, and the operations a system must support.
 
 My experience brings together independent software development, a full-stack developer role at PT Bening Jaya Sentosa, and hands-on stock control and production-data reporting at PT Aksha Karunia Mill (PT AKM). Working with production records gives me practical insight into the gap between physical workflows and digital information: manual-entry risks, inconsistent records, reconciliation, traceability, and the limits of spreadsheet-based reporting.
 
@@ -38,10 +38,10 @@ My current PT AKM position is **operational stock and data control, not an IT en
 | Principle | How it shapes my work |
 |---|---|
 | **Start with the work** | Understand users, operational workflows, data, and constraints before choosing a solution. |
-| **Correctness first** | Treat reliable behavior, validation, and data integrity as core product requirements. |
-| **Use proportionate architecture** | Prefer clear, maintainable systems; avoid dependencies and abstractions without a practical purpose. |
+| **Correctness before spectacle** | Treat reliable behavior, validation, and data integrity as core product requirements—even when crafting rich visual interfaces. |
+| **Choose proportionate architecture** | Prefer clear, maintainable systems; avoid dependencies and abstractions without a practical purpose. |
 | **Design with security in mind** | Consider access, trust boundaries, and operational risk early in the design. |
-| **Respect resources** | Account for performance, maintainability, and the cost of operating software. |
+| **Keep resources in view** | Account for performance, maintainability, reduced-motion accessibility, and the cost of operating software. |
 
 ## Experience
 
@@ -62,16 +62,17 @@ Independent software development spanning web and full-stack applications, archi
 
 ## Technical toolkit
 
-Technologies and engineering areas represented in my portfolio. Listing a tool does not imply a proficiency score or a specific number of years using it.
+Technologies, interactive web capabilities, and engineering areas represented in my portfolio. Listing a tool reflects documented usage, operational experience, or stated exploration/research—not a proficiency score or an unverified years-of-experience claim.
 
 | Area | Technologies and concepts |
 |---|---|
-| **Frontend** | HTML5, CSS3, JavaScript, Vue.js 3, Vite, Axios, Tailwind CSS |
-| **Backend & APIs** | PHP, Laravel 10/11, CodeIgniter 3, REST APIs, Laravel Sanctum, OpenAPI |
+| **Frontend & Interactive 3D Web** | HTML5, CSS3, JavaScript (ES Modules), **Three.js**, **WebGL**, **GLSL Shaders**, **3D UI & Motion**, Vue.js 3, Vue CLI, Vite, Axios, Tailwind CSS, jQuery, AdminLTE, Ant Design Vue |
+| **Backend & APIs** | PHP, Laravel 10 / 11, CodeIgniter 3, REST APIs, Laravel Sanctum, Bearer tokens, OpenAPI, L5 Swagger, PHPUnit 10 |
 | **Data** | MySQL, SQLite, PostgreSQL, relational design, normalization, SQL optimization |
-| **Infrastructure** | Linux, Apache, Nginx, networking fundamentals, server administration |
-| **Mobile exploration** | Flutter, Dart, Android, iOS |
-| **Architecture & practice** | MVC, API contracts, role-based access, data integrity, security by design, performance and maintainability |
+| **Systems, Infrastructure & Ops** | Linux, Apache, Nginx, networking fundamentals, Cisco networking, server administration, Linux server management, technical computer support, hardware maintenance, operational data reconciliation |
+| **Mobile exploration** | Flutter, Dart, Android, iOS *(exploration / concepts)* |
+| **Desktop & multi-runtime research** | Rust, Tauri, Electron, Node.js, IPC / FFI *(ongoing research)* |
+| **Architecture & practice** | MVC, decoupled SPA + API, API contracts, OpenAPI specs, role-based access, data integrity & traceability, security by design, accessible & reduced-motion UI, performance and maintainability |
 
 ## Selected work
 
@@ -82,7 +83,7 @@ Projects are labeled by what can be verified. A public source repository is not 
 | Project | Focus | Status |
 |---|---|---|
 | [Garment company data management](https://github.com/irwansyah1998/TugasAkhir) | CodeIgniter/PHP web application for organizing business data and supporting operational workflows. | Public source verified; deployment not verified. |
-| [SiMadik · Education management](https://github.com/irwansyah1998/SiMadik) | CodeIgniter 3 school-management application; repository documentation describes attendance and administrative workflows. | Public source verified. The repository has a custom restrictive license; review its terms before use. |
+| [SiMadik · Education management](https://github.com/irwansyah1998/SiMadik) | CodeIgniter 3.1.9 school-management application; repository documentation describes attendance, administrative workflows, and WhatsApp messaging. | Public source verified. The repository has a custom restrictive license; review its terms before use. |
 
 ### Operational case study
 
@@ -105,10 +106,10 @@ The following are **concepts, research, or projects whose implementation status 
 
 ## Architecture perspective
 
-My portfolio documents two different reference patterns—not claims about currently deployed systems:
+My portfolio documents two different reference patterns—also visualized interactively in 3D inside [`site/`](site/)—not claims about currently deployed systems:
 
 1. **Vue 3 + Laravel REST API:** a Vue single-page application communicates through Axios with a Laravel API; Sanctum protects routes, application services handle business logic, and OpenAPI/L5 Swagger describes the API.
-2. **CodeIgniter 3 + MySQL:** a server-rendered MVC application keeps routing, session-based authentication, role checks, application logic, and persistence within one application boundary.
+2. **CodeIgniter 3 + MySQL:** a server-rendered MVC application keeps routing, session-based authentication, role checks (`Admin`, `Promosi`, `Manager`, `Staff`), application logic, and persistence within one application boundary.
 
 The right choice depends on the requirements: separating the interface and API can support independent development, while a monolith can keep a defined workflow simpler to operate. Both require deliberate attention to data integrity, access boundaries, and maintainability.
 
@@ -117,6 +118,8 @@ The right choice depends on the requirements: separating the interface and API c
 **Diploma III (D3), Informatics Engineering**
 
 Universitas Sangga Buana YPKP Bandung · Graduated September 2020 · GPA **3.5 / 4.0**
+
+Additional documented learning: Cisco networking and technical computer support; SoloLearn certificates; NIB registration; and K3 workplace-safety training (no unverified credential IDs or dates claimed).
 
 ## Contact
 
@@ -128,10 +131,12 @@ For professional inquiries, collaboration, or a conversation about practical sof
 
 ## Explore this repository
 
-The interactive, responsive portfolio website is implemented with semantic HTML, CSS, and vanilla JavaScript; it has no package manager or external runtime dependencies.
+The interactive, responsive 3D portfolio website is implemented with semantic HTML, CSS, vanilla JavaScript, and a locally vendored Three.js r172 ES module (`site/vendor/`, MIT licensed); it requires no build step, package manager, or external CDN requests at runtime.
 
 - [Open the portfolio source](site/index.html)
+- [Inspect the Three.js 3D scenes](site/three-scene.js)
 - [Read the architecture notes](docs/ARCHITECTURE.md)
+- [Read the VPS deployment guide (`vps.irwansyah-saja.id`)](docs/VPS-DEPLOYMENT.md)
 - [Read the repository audit](docs/REPOSITORY-AUDIT.md)
 - [Read the development documentation](Documentation.md)
 - [View the changelog](CHANGELOG.md)
@@ -142,18 +147,18 @@ To preview the site locally, run from the repository root:
 python -m http.server 4173 --directory site
 ```
 
-Then open `http://localhost:4173`. To run the dependency-free structural checks:
+Then open `http://localhost:4173`. To run the dependency-free structural and contrast checks:
 
 ```powershell
 python scripts/validate_site.py
 ```
 
-There is no compilation/build step. GitHub Pages is not configured, and no deployment has been performed.
+There is no compilation/build step. Ready-to-run VPS deployment templates and scripts for `vps.irwansyah-saja.id` live in [`deploy/vps/`](deploy/vps/) and [`docs/VPS-DEPLOYMENT.md`](docs/VPS-DEPLOYMENT.md); live remote deployment is performed and verified by the owner on the VPS.
 
 <details>
   <summary>Repository, accessibility, and license notes</summary>
 
-- The site includes responsive layouts, visible keyboard focus, semantic landmarks, reduced-motion support, and keyboard-operable controls. Formal screen-reader and Lighthouse/Core Web Vitals results have not been measured.
-- No repository-wide license file is present. Do not assume the website, assets, or linked project repositories are licensed for unrestricted reuse. SiMadik has its own custom restrictive license.
+- The site includes responsive layouts, visible keyboard focus, semantic landmarks, dark/light theme support, a dedicated **3D** effects toggle, `prefers-reduced-motion` awareness, WebGL-unavailable fallbacks, and keyboard-operable controls. Formal screen-reader and Lighthouse/Core Web Vitals scores should be measured against a deployed origin.
+- Three.js r172 is vendored under `site/vendor/` with its MIT license preserved in `site/vendor/THREE-LICENSE.txt`. No repository-wide license file is present for the portfolio content itself. Do not assume the website, assets, or linked project repositories are licensed for unrestricted reuse. SiMadik has its own custom restrictive license.
 - Existing profile assets at the repository root are retained; they are not required to run the portfolio website.
 </details>
