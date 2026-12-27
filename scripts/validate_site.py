@@ -30,6 +30,7 @@ class SiteAudit(HTMLParser):
         self.has_title = False
         self.has_language = False
         self.has_og_image = False
+        self.has_canonical = False
         self.has_theme_toggle = False
         self.has_effects_toggle = False
         self.has_filter_controls = False
@@ -63,16 +64,18 @@ class SiteAudit(HTMLParser):
             href = attributes.get("href")
             if href is not None:
                 self.hrefs.append((href, attributes.get("target"), attributes.get("rel")))
-        if tag == "link" and attributes.get("rel") in {"stylesheet", "icon"}:
+        if tag == "link" and attributes.get("rel") in {"stylesheet", "icon", "manifest"}:
             href = attributes.get("href")
             if href:
                 self.resources.append(href)
+        if tag == "link" and attributes.get("rel") == "canonical":
+            self.has_canonical = bool(attributes.get("href"))
         if tag == "script" and attributes.get("src"):
             self.resources.append(attributes["src"])
         if tag == "meta" and attributes.get("name") == "description":
             self.has_description = bool(attributes.get("content"))
         if tag == "meta" and attributes.get("property") == "og:image":
-            self.has_og_image = bool(attributes.get("content", "").endswith("/site/assets/social-preview.png"))
+            self.has_og_image = bool(attributes.get("content", "").endswith("/assets/social-preview.png"))
         if tag == "title":
             self._in_title = True
         classes = (attributes.get("class") or "").split()
@@ -123,12 +126,16 @@ def main() -> int:
         if path and not (SITE / path).resolve().is_file():
             errors.append(f"Missing local resource: {resource}")
 
-    # Verify vendored Three.js ES module bundle and license
+    # Verify vendored Three.js ES module bundle, license, and VPS production web files
     required_vendor_files = (
         SITE / "vendor" / "three.module.min.js",
         SITE / "vendor" / "three.core.min.js",
         SITE / "vendor" / "THREE-LICENSE.txt",
         SITE / "three-scene.js",
+        SITE / "404.html",
+        SITE / "robots.txt",
+        SITE / "sitemap.xml",
+        SITE / "site.webmanifest",
     )
     for asset in required_vendor_files:
         if not asset.is_file() or asset.stat().st_size == 0:
@@ -177,6 +184,8 @@ def main() -> int:
         errors.append("Missing document language.")
     if not parser.has_og_image or not (SITE / "assets" / "social-preview.png").is_file():
         errors.append("Missing working Open Graph PNG image metadata/asset.")
+    if not parser.has_canonical:
+        errors.append("Missing canonical link metadata.")
     if not parser.has_theme_toggle:
         errors.append("Missing theme toggle.")
     if not parser.has_effects_toggle:

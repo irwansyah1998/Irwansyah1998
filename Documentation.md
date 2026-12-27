@@ -65,7 +65,7 @@ No router is needed for a single-page portfolio. The page has no data service or
 
 ## SEO and metadata
 
-The document has a unique title, description, author, Open Graph title/description/PNG image dimensions/alt text, Twitter summary card metadata, language, and favicon. The repository has no verified deployed origin, so it intentionally has no canonical link, production `og:url`, production sitemap, or domain-specific robots rules. The Open Graph artwork is an absolute raw-repository asset URL; it is not a claim that the portfolio itself is live. Revisit metadata if a public domain is configured.
+The document is configured for the VPS origin **`https://vps.irwansyah-saja.id/`** with a unique title, description, author, canonical URL, Open Graph (`og:url`, `og:title`, `og:description`, `og:image` PNG dimensions/alt text), Twitter `summary_large_image` card metadata, `Person` JSON-LD structured data, web app manifest (`site/site.webmanifest`), custom `site/404.html`, `site/robots.txt`, `site/sitemap.xml`, language, and SVG favicon.
 
 ## Deployment
 

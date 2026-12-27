@@ -1,0 +1,16 @@
+{
+  "name": "Indra Gunawan Ardiansyah — 3D Portfolio",
+  "short_name": "Indra Portfolio",
+  "description": "Full-Stack Developer and Pragmatic Software Engineer — Interactive Three.js 3D Portfolio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

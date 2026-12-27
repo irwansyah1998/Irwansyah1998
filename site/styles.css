@@ -1266,6 +1266,8 @@ html[data-webgl="unavailable"] .arch-canvas-wrap { height: 120px; cursor: defaul
 .back-to-top-floating:hover { border-color: var(--accent); }
 .back-to-top-floating.is-visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
 .noscript-note { position: relative; z-index: 2; margin: 0; padding: 10px var(--gutter); background: var(--surface); color: var(--text-soft); font-size: 12px; text-align: center; }
+.error-shell { max-width: 760px; padding-block: clamp(96px, 16vh, 180px); }
+.error-title { margin: 0; font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 560; letter-spacing: -.07em; line-height: .98; }
 
 @media (min-width: 1500px) {
   :root { --content: 1260px; }
