@@ -12,7 +12,8 @@ Panduan ini menyiapkan portofolio web Three.js statis di **`site/`** pada server
    ```powershell
    nslookup vps.irwansyah-saja.id
    ```
-2. **Akses SSH:** Anda memiliki akun `root` atau user dengan hak `sudo` di VPS (Ubuntu 22.04/24.04 atau Debian 11/12 untuk installer otomatis).
+2. **Akses SSH:** Anda memiliki akun user dengan hak `sudo` (atau `root` untuk bootstrap awal) di VPS (Ubuntu 22.04/24.04 atau Debian 11/12 untuk installer otomatis).
+   > **Hardening SSH (Wajib di Produksi):** Gunakan autentikasi SSH key (`id_ed25519`), nonaktifkan login password (`PasswordAuthentication no`), dan batasi login root (`PermitRootLogin prohibit-password` atau non-root user `sudo`) di `/etc/ssh/sshd_config`.
 3. **Firewall / Cloud Security Group:** Port `22` (SSH), `80` (HTTP + ACME Certbot), dan `443` (HTTPS) terbuka di panel provider VPS Anda.
 
 ---

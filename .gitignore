@@ -1,0 +1,26 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Python & local caches
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+*.bak
+*.tar.gz
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
