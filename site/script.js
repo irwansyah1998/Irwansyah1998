@@ -269,21 +269,33 @@
 
   let activeSkillKeyword = "";
   const skillHints = {
+    Python: "Powers the live Omnichannel AI Hub FastAPI orchestrator, SQLite WAL persistence, and 14-tool MCP server.",
+    FastAPI: "Async Python API & webhook orchestrator behind apicustom.irwansyah-saja.id with ~4 ms status latency.",
+    Gemini: "Drives multimodal WhatsApp DM auto-replies via Gemini Interactions API (v1beta/interactions) reading text, images, and voice notes.",
+    MCP: "14-tool Model Context Protocol server connecting WhatsApp, Instagram, TikTok, Traffic Analytics, and Google Suite.",
+    Baileys: "Node.js 20 Baileys v7 WhatsApp Linked-Devices QR bridge with @lid reply_jid routing, 1-on-1 DM filtering, and anti-flood.",
+    OAuth: "OAuth 2.0 auto-refresh connectors for Meta/Instagram Insights, TikTok Open API v2, and 7 Google Workspace apps.",
+    SQLite: "Persistent SQLite WAL mode with 9 composite indexes storing 16-turn chat memory cleanly without base64 bloat.",
+    Nginx: "HTTP/2 TLS reverse proxy with upstream keepalive, brute-force rate limiting, and locked /internal/* & /docs paths.",
+    systemd: "Hardened Linux service units with MemoryMax, TasksMax, PrivateTmp, and auto-restart on VPS.",
+    "HMAC-SHA256": "Constant-time X-Hub-Signature-256 webhook verification paired with CSRF Origin and Bearer guards.",
+    "Circuit Breaker": "120-second AI model circuit breaker failing over automatically from gemini-4-hydrogen to gemini-3.5-flash-lite.",
+    pytest: "43/43 automated integration & unit tests verifying WhatsApp auto-reply, history deletion, OAuth, and traffic analytics.",
     "Three.js": "Powers this portfolio's locally vendored r172 WebGL scenes, raycasting, and 3D topology viewer.",
     WebGL: "Drives hardware-accelerated rendering with graceful fallback when WebGL or 3D mode is turned off.",
     GLSL: "Custom vertex/fragment shaders render the interactive architectural grid, pointer gravity well, and soft particles.",
     "3D UI": "Combines 3D raycast inspection, perspective card tilt, and reduced-motion accessibility.",
-    Vue: "Documented in Architecture 01 (Vue 3.2.13 SPA communicating via Axios with a Laravel API).",
-    Axios: "Documented HTTP client transport layer connecting the Vue 3 SPA to Laravel REST endpoints.",
-    Laravel: "Documented in Architecture 01 with Sanctum bearer-token auth, services, OpenAPI, and PHPUnit 10.",
-    Sanctum: "Stateless bearer-token middleware documented in Reference Architecture 01.",
-    CodeIgniter: "Verified public source in TugasAkhir & SiMadik, plus Reference Architecture 02 (CodeIgniter 3 + MySQL).",
-    MySQL: "Relational persistence layer documented in Reference Architecture 02 (CodeIgniter 3 monolith).",
-    PHP: "Core backend language across TugasAkhir, SiMadik, Laravel API reference, and multi-language study.",
+    Vue: "Live in FrontendApp (frontend.irwansyah-saja.id) and Architecture 02 (Vue 3.2.13 SPA via Axios to Laravel API).",
+    Axios: "HTTP client transport layer connecting the live Vue 3 FrontendApp sandbox to the Laravel REST API.",
+    Laravel: "Live in BackendApp (backend.irwansyah-saja.id) with Sanctum bearer-token auth, OpenAPI / Swagger, and PHPUnit 10.",
+    Sanctum: "Stateless bearer-token middleware live in BackendApp and Reference Architecture 02.",
+    CodeIgniter: "Verified public source in TugasAkhir & SiMadik, plus Reference Architecture 03 (CodeIgniter 3 + MySQL).",
+    MySQL: "Relational persistence layer documented in Reference Architecture 03 (CodeIgniter 3 monolith).",
+    PHP: "Core backend language across BackendApp, TugasAkhir, SiMadik, and multi-language study.",
     Flutter: "Exploration stack for Peer-to-peer chat, Android memory inspector, and multi-language research.",
     Android: "Target platform for Metered Connection, P2P chat, Memory Inspector, and Floating Auto-Tap concepts.",
     Rust: "Studied in Multi-language architecture research for native desktop/runtime boundaries.",
-    Linux: "Foundation for server administration and the future IRW OS · Server core research concept.",
+    Linux: "Production VPS foundation for Nginx, systemd services, and the IRW OS · Server core research concept.",
     Operational: "Hands-on stock control and shift reconciliation across 8 rotary machines at PT AKM (operational role).",
   };
 
@@ -391,9 +403,10 @@
     const title = card.querySelector("h3")?.textContent || "Project details";
     const summary = card.querySelector(".project-summary")?.textContent || "";
     const context = card.querySelector(".project-context");
+    const detailsSummary = card.querySelector(".project-details summary");
     const detailsList = card.querySelector(".project-details ul");
     const tags = card.querySelectorAll(".tag-row .tag");
-    const repoLink = card.querySelector(".project-link");
+    const repoLinks = [...card.querySelectorAll(".project-link")];
 
     document.querySelector("#project-modal-number").textContent = number;
     const statusWrap = document.querySelector("#project-modal-status");
@@ -404,7 +417,8 @@
 
     const extraWrap = document.querySelector("#project-modal-extra");
     if (detailsList) {
-      extraWrap.innerHTML = `<p class="panel-index">PROPOSED NEXT STEPS (NOT IMPLEMENTED)</p><ul>${detailsList.innerHTML}</ul>`;
+      const heading = detailsSummary?.textContent?.trim()?.toUpperCase() || "DETAILED BREAKDOWN";
+      extraWrap.innerHTML = `<p class="panel-index">${heading}</p><ul>${detailsList.innerHTML}</ul>`;
       extraWrap.hidden = false;
     } else {
       extraWrap.hidden = true;
@@ -417,10 +431,15 @@
 
     const footerWrap = document.querySelector("#project-modal-footer");
     footerWrap.innerHTML = "";
-    if (repoLink) {
-      const linkClone = repoLink.cloneNode(true);
-      linkClone.className = "button button-primary";
-      footerWrap.appendChild(linkClone);
+    if (repoLinks.length > 0) {
+      const linkGroup = document.createElement("div");
+      linkGroup.className = "project-modal-footer-links";
+      repoLinks.forEach((link, idx) => {
+        const linkClone = link.cloneNode(true);
+        linkClone.className = idx === 0 ? "button button-primary" : "button button-quiet";
+        linkGroup.appendChild(linkClone);
+      });
+      footerWrap.appendChild(linkGroup);
     } else {
       const note = document.createElement("span");
       note.className = "project-footnote";
@@ -439,6 +458,11 @@
 
   /* 3D Architecture & Operational Workflow switcher, Projections, Inspector & Live Trace */
   const archMeta = {
+    omnichannel: {
+      badge: "LIVE PRODUCTION · WHATSAPP AI OMNICHANNEL · 5 TIERS",
+      summary:
+        "<strong>WhatsApp AI flow:</strong> Inbound personal WhatsApp DMs (text, image, voice note, quote) pass through Baileys v7 QR Bridge or Meta Cloud webhook into FastAPI + SQLite WAL (16-turn memory), invoke Gemini Multimodal AI with circuit-breaker fallback, and return live replies via <code>reply_jid</code> + Web Control Center &amp; 14-tool MCP.",
+    },
     decoupled: {
       badge: "DECOUPLED · 5 SCULPTED TIERS · CLICK NODE OR TRACE",
       summary:
@@ -457,6 +481,31 @@
   };
 
   const archNodeSpecs = {
+    wa_dm: {
+      kicker: "INBOUND CHANNEL · WHATSAPP & SOCIAL DM",
+      detail:
+        "<strong>Personal 1-on-1 DM &amp; Media:</strong> Accepts text, quoted replies, disappearing/view-once messages, images, and OGG/Opus voice notes (&lt;= 4 MB) from WhatsApp users (<code>@s.whatsapp.net</code> &amp; <code>@lid</code>), plus Instagram &amp; TikTok events.",
+    },
+    wa_bridge: {
+      kicker: "CONNECTION LAYER · BAILEYS V7 QR / META CLOUD API",
+      detail:
+        "<strong>Dual Connection Methods:</strong> Method A uses Node.js 20 + Baileys v7 Linked-Devices QR pairing (<code>127.0.0.1:8091</code>, strict DM filter skipping groups/channels, anti-flood 6 msg/30s). Method B accepts Meta Graph v21.0 webhooks verified with constant-time <code>X-Hub-Signature-256</code> HMAC-SHA256.",
+    },
+    fastapi_hub: {
+      kicker: "ORCHESTRATOR & STATE · FASTAPI + SQLITE WAL",
+      detail:
+        "<strong>FastAPI Hub + SQLite WAL:</strong> Terminates HTTPS via Nginx HTTP/2, verifies Bearer / HMAC-SHA256 &amp; CSRF guards, loads 16-turn chat memory from 9 indexed WAL tables (without storing raw base64), and routes prompts via a shared <code>httpx</code> pool.",
+    },
+    gemini_ai: {
+      kicker: "MULTIMODAL ENGINE · GEMINI INTERACTIONS API",
+      detail:
+        "<strong>Gemini Multimodal AI:</strong> Calls <code>v1beta/interactions</code> with inline <code>image</code> and <code>audio/ogg</code> inputs + 16-turn context, guarded by a 120s circuit breaker (<code>gemini-4-hydrogen</code> → <code>gemini-3.5-flash-lite</code>).",
+    },
+    wa_ops: {
+      kicker: "DELIVERY & OBSERVABILITY · REPLY, WEB UI & 14 MCP TOOLS",
+      detail:
+        "<strong>Live Reply &amp; Control Center:</strong> Sends replies back through <code>reply_jid</code>, exposes Web Dashboard (<code>apicustom.irwansyah-saja.id</code>), WA admin slash commands, IG/TikTok Traffic Analytics, Google Suite OAuth 2.0, and 14 MCP tools.",
+    },
     vue: {
       kicker: "PRESENTATION · VUE 3.2.13 SPA",
       detail:
@@ -520,6 +569,22 @@
   };
 
   const traceMessages = {
+    omnichannel: {
+      req: {
+        wa_dm: "1/5 IN → Customer sends WhatsApp DM (text, image, or voice note)",
+        wa_bridge: "2/5 IN → Baileys v7 QR Bridge filters 1-on-1 DM, downloads media <=4MB & checks anti-flood",
+        fastapi_hub: "3/5 IN → FastAPI verifies Bearer/HMAC & loads 16-turn chat memory from SQLite WAL",
+        gemini_ai: "4/5 AI → Gemini Interactions API reads text + inline image/audio (with circuit breaker)",
+        wa_ops: "5/5 OPS → Orchestrator formats reply, logs metrics & syncs Web Dashboard / MCP",
+      },
+      res: {
+        wa_ops: "OUT ← Reply queued with resolved reply_jid (@lid safe) & audit record",
+        gemini_ai: "OUT ← Multimodal AI output cleared with zero base64 persisted to SQLite",
+        fastapi_hub: "OUT ← FastAPI dispatches outbound payload over localhost Bearer bridge",
+        wa_bridge: "OUT ← Baileys v7 / Meta Cloud API transmits live WhatsApp message",
+        wa_dm: "OUT ← Customer receives contextual AI reply in real time",
+      },
+    },
     decoupled: {
       req: {
         vue: "1/5 REQ → Vue 3 SPA dispatches user action",
@@ -577,7 +642,8 @@
   };
 
   const switchArchPattern = (pattern) => {
-    const safePattern = pattern === "monolith" || pattern === "operations" ? pattern : "decoupled";
+    const safePattern =
+      pattern === "decoupled" || pattern === "monolith" || pattern === "operations" ? pattern : "omnichannel";
     archSwitchButtons.forEach((item) => {
       const isActive = item.dataset.archPattern === safePattern;
       item.classList.toggle("is-active", isActive);
@@ -597,7 +663,13 @@
     }
     window.dispatchEvent(new CustomEvent("portfolio:archpattern", { detail: { pattern: safePattern } }));
     const defaultNode =
-      safePattern === "decoupled" ? "laravel" : safePattern === "monolith" ? "codeigniter" : "rotaries";
+      safePattern === "omnichannel"
+        ? "fastapi_hub"
+        : safePattern === "decoupled"
+          ? "laravel"
+          : safePattern === "monolith"
+            ? "codeigniter"
+            : "rotaries";
     updateInspectorUI(defaultNode);
   };
 
@@ -687,26 +759,34 @@
     });
   });
 
-  /* One-click Copy Email */
-  const copyEmail = async () => {
-    const email = copyEmailBtn?.dataset.email || "nigun1998@gmail.com";
+  /* One-click Copy Helper (Email + Sandbox Demo Credentials) */
+  const copyText = async (value, label = "Copied") => {
     try {
-      await navigator.clipboard.writeText(email);
-      showToast(`Email copied: ${email}`);
+      await navigator.clipboard.writeText(value);
+      showToast(`${label}: ${value}`);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = email;
+      ta.value = value;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      showToast(`Email copied: ${email}`);
+      showToast(`${label}: ${value}`);
     }
     emitPulse(0.5, 0.25);
   };
+  const copyEmail = () => copyText(copyEmailBtn?.dataset.email || "nigun1998@gmail.com", "Email copied");
   copyEmailBtn?.addEventListener("click", copyEmail);
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.copy || "";
+      const lbl = btn.dataset.copyLabel || "Copied";
+      if (val) copyText(val, `${lbl} copied`);
+    });
+  });
 
   /* Command Palette (Ctrl+K / /) */
   const commands = [
@@ -714,7 +794,13 @@
     { label: "Jump to About", hint: "Section 01", group: "Navigate", run: () => jumpTo("#about") },
     { label: "Jump to Experience", hint: "Section 02", group: "Navigate", run: () => jumpTo("#experience") },
     { label: "Jump to Expertise & Skills", hint: "Section 03", group: "Navigate", run: () => jumpTo("#expertise") },
-    { label: "Jump to Selected Work (11 entries)", hint: "Section 04", group: "Navigate", run: () => jumpTo("#work") },
+    { label: "Open Omnichannel AI Hub Control Center (WhatsApp AI)", hint: "apicustom.irwansyah-saja.id", group: "Live Systems", run: () => window.open("https://apicustom.irwansyah-saja.id/", "_blank", "noopener,noreferrer") },
+    { label: "Jump to WhatsApp Auto-Reply Flow & Connection Methods", hint: "Architecture 01", group: "Live Systems", run: () => jumpTo("#whatsapp-ai-architecture") },
+    { label: "Jump to Live Sandbox Showcase (Vue 3 + Laravel 10)", hint: "Sandbox", group: "Sandbox", run: () => jumpTo("#sandbox-showcase") },
+    { label: "Open FrontendApp Sandbox (Vue 3 SPA)", hint: "frontend.irwansyah-saja.id", group: "Sandbox", run: () => window.open("https://frontend.irwansyah-saja.id/", "_blank", "noopener,noreferrer") },
+    { label: "Open BackendApp Swagger API Docs", hint: "backend.irwansyah-saja.id", group: "Sandbox", run: () => window.open("https://backend.irwansyah-saja.id/api/documentation", "_blank", "noopener,noreferrer") },
+    { label: "Copy Sandbox Demo Email (user1@example.com)", hint: "Demo login", group: "Sandbox", run: () => copyText("user1@example.com", "Sandbox demo email copied") },
+    { label: "Jump to Selected Work (14 entries)", hint: "Section 04", group: "Navigate", run: () => jumpTo("#work") },
     { label: "Jump to 3D Architecture Viewer", hint: "Section 05", group: "Navigate", run: () => jumpTo("#architecture") },
     { label: "Jump to Engineering Principles", hint: "Section 06", group: "Navigate", run: () => jumpTo("#principles") },
     { label: "Jump to Education & Contact", hint: "Section 07–08", group: "Navigate", run: () => jumpTo("#contact") },
@@ -746,26 +832,17 @@
       },
     },
     {
-      label: "3D Viewer: PT AKM · 8 Rotary Operational Workflow",
-      hint: "Model 03",
+      label: "3D Viewer: WhatsApp AI Omnichannel Hub",
+      hint: "Model 01",
       group: "3D Actions",
       run: () => {
         jumpTo("#architecture");
-        switchArchPattern("operations");
-      },
-    },
-    {
-      label: "3D Viewer: CodeIgniter 3 + MySQL Monolith",
-      hint: "Model 02",
-      group: "3D Actions",
-      run: () => {
-        jumpTo("#architecture");
-        switchArchPattern("monolith");
+        switchArchPattern("omnichannel");
       },
     },
     {
       label: "3D Viewer: Vue 3 + Laravel REST API",
-      hint: "Model 01",
+      hint: "Model 02",
       group: "3D Actions",
       run: () => {
         jumpTo("#architecture");
@@ -773,8 +850,26 @@
       },
     },
     {
-      label: "Filter Work: Verified Public Source Only",
-      hint: "2 repos",
+      label: "3D Viewer: CodeIgniter 3 + MySQL Monolith",
+      hint: "Model 03",
+      group: "3D Actions",
+      run: () => {
+        jumpTo("#architecture");
+        switchArchPattern("monolith");
+      },
+    },
+    {
+      label: "3D Viewer: PT AKM · 8 Rotary Operational Workflow",
+      hint: "Model 04",
+      group: "3D Actions",
+      run: () => {
+        jumpTo("#architecture");
+        switchArchPattern("operations");
+      },
+    },
+    {
+      label: "Filter Work: Verified & Live Systems Only",
+      hint: "5 entries",
       group: "Filters",
       run: () => {
         currentProjectFilter = "verified";

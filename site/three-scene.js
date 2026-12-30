@@ -1285,9 +1285,202 @@ function initArchScene(canvas) {
   };
 
   /* ========================================================================
-     PATTERN 01: DECOUPLED VUE 3 SPA + AXIOS + LARAVEL SANCTUM + SERVICES + DB
+     PATTERN 01: OMNICHANNEL AI HUB (WHATSAPP AUTO-REPLY, MULTIMODAL GEMINI & MCP)
+     Live production architecture deployed on apicustom.irwansyah-saja.id
+     ======================================================================== */
+  const omnichannelGroup = new THREE.Group();
+  const oCoords = [
+    new THREE.Vector3(-4.6, 0.08, 0.48),
+    new THREE.Vector3(-2.3, -0.06, 0.14),
+    new THREE.Vector3(0.0, 0.24, -0.24),
+    new THREE.Vector3(2.3, 0.08, 0.14),
+    new THREE.Vector3(4.6, 0.0, 0.48),
+  ];
+
+  const accentStripMat = new THREE.MeshBasicMaterial({ color: palette.accent });
+  const violetStripMat = new THREE.MeshBasicMaterial({ color: palette.violet });
+  themedAccentMaterials.push(accentStripMat);
+  themedVioletMaterials.push(violetStripMat);
+
+  // 1. WhatsApp & Social DM — Sculpted Mobile Chat Frame + Image & Voice Note Waveform Bars
+  const waDmG = new THREE.Group();
+  const waDmMat = makeMaterial(false, palette.accent, 0.94);
+  const phoneGeo = new THREE.BoxGeometry(0.92, 1.44, 0.14);
+  const phoneBody = new THREE.Mesh(phoneGeo, waDmMat);
+  addWireEdges(phoneBody, phoneGeo, false);
+  const msgBubble1 = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.22, 0.06), accentStripMat);
+  msgBubble1.position.set(-0.06, 0.36, 0.11);
+  const msgBubble2 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.3, 0.06), makeMaterial(true));
+  msgBubble2.position.set(0.08, -0.02, 0.12);
+  addWireEdges(msgBubble2, new THREE.BoxGeometry(0.56, 0.3, 0.06), true);
+  // Voice Note equalizer bars (OGG/Opus audio)
+  [-0.22, -0.11, 0, 0.11, 0.22].forEach((bx, idx) => {
+    const bh = idx % 2 === 0 ? 0.14 : 0.26;
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.06, bh, 0.05), violetStripMat);
+    bar.position.set(bx, -0.4, 0.11);
+    waDmG.add(bar);
+  });
+  waDmG.add(phoneBody, msgBubble1, msgBubble2);
+  const waDmHit = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.65, 0.7), new THREE.MeshBasicMaterial({ visible: false }));
+  waDmG.add(waDmHit);
+  waDmG.position.copy(oCoords[0]);
+  registerNode("wa_dm", "omnichannel", "WhatsApp & Social DM", "Text · Image · VN · @lid", waDmG, waDmHit, waDmMat, oCoords[0], 0.96);
+
+  // 2. Baileys v7 QR Bridge / Meta Cloud Webhook — Dual-Method Connection Gateway + QR Matrix
+  const waBridgeG = new THREE.Group();
+  const waBridgeMat = makeMaterial(true, palette.accent);
+  const bridgeSlabGeo = new THREE.BoxGeometry(1.16, 0.88, 0.56);
+  const bridgeSlab = new THREE.Mesh(bridgeSlabGeo, waBridgeMat);
+  addWireEdges(bridgeSlab, bridgeSlabGeo, true);
+  waBridgeG.add(bridgeSlab);
+  // 3x3 sculpted QR matrix tiles on front face representing Linked Devices QR pairing
+  for (let qr = 0; qr < 3; qr += 1) {
+    for (let qc = 0; qc < 3; qc += 1) {
+      if ((qr + qc) % 2 === 0 || (qr === 1 && qc === 1)) {
+        const tile = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.16, 0.05),
+          qr === 1 && qc === 1 ? violetStripMat : accentStripMat,
+        );
+        tile.position.set(-0.26 + qc * 0.26, 0.22 - qr * 0.22, 0.31);
+        waBridgeG.add(tile);
+      }
+    }
+  }
+  const hmacRail = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.32, 14), violetStripMat);
+  hmacRail.rotation.z = Math.PI / 2;
+  hmacRail.position.set(0, -0.54, 0);
+  waBridgeG.add(hmacRail);
+  const waBridgeHit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.25, 0.88), new THREE.MeshBasicMaterial({ visible: false }));
+  waBridgeG.add(waBridgeHit);
+  waBridgeG.position.copy(oCoords[1]);
+  registerNode("wa_bridge", "omnichannel", "Baileys QR / Cloud API", "Linked Devices · HMAC · DM Filter", waBridgeG, waBridgeHit, waBridgeMat, oCoords[1], 0.92);
+
+  // 3. FastAPI Hub + SQLite WAL — Fortified Octagonal Core + Dual Security Rings + WAL Platters
+  const fastApiG = new THREE.Group();
+  const fastApiMat = makeMaterial(true, palette.accent);
+  const hubCoreGeo = new THREE.CylinderGeometry(0.76, 0.86, 1.28, 8);
+  const hubCore = new THREE.Mesh(hubCoreGeo, fastApiMat);
+  hubCore.position.y = 0.18;
+  addWireEdges(hubCore, hubCoreGeo, true);
+  fastApiG.add(hubCore);
+
+  // Persistent SQLite WAL dual storage rings beneath FastAPI orchestrator
+  for (let w = 0; w < 2; w += 1) {
+    const walDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.16, 28), makeMaterial(false, palette.violet));
+    walDisc.position.y = -0.62 - w * 0.22;
+    const walTrim = new THREE.Mesh(new THREE.TorusGeometry(0.73, 0.015, 10, 44), violetStripMat);
+    walTrim.rotation.x = Math.PI / 2;
+    walTrim.position.y = -0.56 - w * 0.22;
+    fastApiG.add(walDisc, walTrim);
+  }
+
+  const omniShieldOuter = new THREE.Mesh(
+    new THREE.TorusGeometry(1.16, 0.02, 12, 6),
+    new THREE.MeshBasicMaterial({ color: palette.accent, transparent: true, opacity: 0.8 }),
+  );
+  omniShieldOuter.rotation.x = Math.PI * 0.44;
+  omniShieldOuter.position.y = 0.16;
+  const omniShieldInner = new THREE.Mesh(
+    new THREE.TorusGeometry(0.96, 0.016, 12, 6),
+    new THREE.MeshBasicMaterial({ color: palette.violet, transparent: true, opacity: 0.72 }),
+  );
+  omniShieldInner.rotation.x = -Math.PI * 0.36;
+  omniShieldInner.position.y = 0.16;
+  themedAccentMaterials.push(omniShieldOuter.material);
+  themedVioletMaterials.push(omniShieldInner.material);
+  fastApiG.add(omniShieldOuter, omniShieldInner);
+
+  const fastApiHit = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 2.0, 16), new THREE.MeshBasicMaterial({ visible: false }));
+  fastApiG.add(fastApiHit);
+  fastApiG.position.copy(oCoords[2]);
+  registerNode("fastapi_hub", "omnichannel", "FastAPI + SQLite WAL", "Nginx HTTP/2 · 16-Turn Memory", fastApiG, fastApiHit, fastApiMat, oCoords[2], 1.22);
+
+  // 4. Gemini Multimodal AI — Sculpted Octahedral Neural Core + Circuit Breaker Gyro Ring
+  const geminiG = new THREE.Group();
+  const geminiMat = makeMaterial(false, palette.violet, 0.94);
+  const neuralGeo = new THREE.OctahedronGeometry(0.72, 0);
+  const neuralCore = new THREE.Mesh(neuralGeo, geminiMat);
+  addWireEdges(neuralCore, neuralGeo, true);
+  const neuralGyro = new THREE.Mesh(
+    new THREE.TorusGeometry(0.94, 0.018, 12, 48),
+    new THREE.MeshBasicMaterial({ color: palette.violet, transparent: true, opacity: 0.78 }),
+  );
+  neuralGyro.rotation.x = Math.PI * 0.32;
+  const neuralAccentRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.84, 0.014, 12, 48),
+    new THREE.MeshBasicMaterial({ color: palette.accent, transparent: true, opacity: 0.7 }),
+  );
+  neuralAccentRing.rotation.y = Math.PI * 0.25;
+  themedVioletMaterials.push(neuralGyro.material);
+  themedAccentMaterials.push(neuralAccentRing.material);
+  geminiG.add(neuralCore, neuralGyro, neuralAccentRing);
+  const geminiHit = new THREE.Mesh(new THREE.SphereGeometry(1.05, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+  geminiG.add(geminiHit);
+  geminiG.position.copy(oCoords[3]);
+  registerNode("gemini_ai", "omnichannel", "Gemini Multimodal AI", "Image · OGG Audio · Circuit Breaker", geminiG, geminiHit, geminiMat, oCoords[3], 1.05);
+
+  // 5. Live Reply, Web Control Center & 14-Tool MCP — Triple-Channel Operations Array
+  const waOpsG = new THREE.Group();
+  const waOpsMat = makeMaterial(true, palette.accent);
+  for (let i = -1; i <= 1; i += 1) {
+    const chGeo = new THREE.BoxGeometry(0.34, 1.12 - Math.abs(i) * 0.14, 0.84);
+    const ch = new THREE.Mesh(chGeo, waOpsMat);
+    ch.position.x = i * 0.44;
+    addWireEdges(ch, chGeo, i === 0);
+    const indicator = new THREE.Mesh(
+      new THREE.BoxGeometry(0.2, 0.07, 0.05),
+      i === 0 ? accentStripMat : violetStripMat,
+    );
+    indicator.position.set(i * 0.44, 0.34 - Math.abs(i) * 0.06, 0.44);
+    waOpsG.add(ch, indicator);
+  }
+  const waOpsHit = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.32, 1.02), new THREE.MeshBasicMaterial({ visible: false }));
+  waOpsG.add(waOpsHit);
+  waOpsG.position.copy(oCoords[4]);
+  registerNode("wa_ops", "omnichannel", "Reply, Web UI & MCP", "reply_jid · 14 MCP Tools · Traffic", waOpsG, waOpsHit, waOpsMat, oCoords[4], 1.02);
+
+  omnichannelGroup.add(waDmG, waBridgeG, fastApiG, geminiG, waOpsG);
+
+  [
+    ["WhatsApp DM", "TEXT · IMAGE · VN · @LID", oCoords[0], 1.34, "default"],
+    ["QR / Cloud API", "BAILEYS V7 · HMAC · FILTER", oCoords[1], 1.14, "default"],
+    ["FastAPI + WAL", "NGINX HTTP/2 · 16-TURN MEM", oCoords[2], 1.62, "accent"],
+    ["Gemini AI", "MULTIMODAL · FALLBACK", oCoords[3], 1.34, "violet"],
+    ["Reply & MCP", "WEB UI · 14 TOOLS · OAUTH", oCoords[4], 1.28, "default"],
+  ].forEach(([t, s, pos, yOff, kind]) => {
+    const sp = createSpriteBadge(labelRegistry, t, s, kind, 2.08, 0.58);
+    sp.position.set(pos.x, pos.y + yOff, pos.z);
+    omnichannelGroup.add(sp);
+  });
+
+  const omniReqCurve = new THREE.CatmullRomCurve3(
+    oCoords.map((v, i) => new THREE.Vector3(v.x, v.y + (i === 2 ? 0.34 : 0.16), v.z + 0.24)),
+  );
+  const omniResCurve = new THREE.CatmullRomCurve3(
+    [...oCoords].reverse().map((v) => new THREE.Vector3(v.x, v.y - 0.36, v.z - 0.24)),
+  );
+  addDirectionalConduit(omnichannelGroup, omniReqCurve, true);
+  addDirectionalConduit(omnichannelGroup, omniResCurve, false);
+
+  const packetMatReq = new THREE.MeshBasicMaterial({ color: palette.accent });
+  const packetMatRes = new THREE.MeshBasicMaterial({ color: palette.violet });
+  themedAccentMaterials.push(packetMatReq);
+  themedVioletMaterials.push(packetMatRes);
+
+  const omniPackets = [];
+  for (let i = 0; i < 6; i += 1) {
+    const isReq = i < 3;
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), isReq ? packetMatReq : packetMatRes);
+    omnichannelGroup.add(mesh);
+    omniPackets.push({ mesh, curve: isReq ? omniReqCurve : omniResCurve, offset: (i % 3) / 3, speed: isReq ? 0.24 : 0.21 });
+  }
+  rootGroup.add(omnichannelGroup);
+
+  /* ========================================================================
+     PATTERN 02: DECOUPLED VUE 3 SPA + AXIOS + LARAVEL SANCTUM + SERVICES + DB
      ======================================================================== */
   const decoupledGroup = new THREE.Group();
+  decoupledGroup.visible = false;
   const dCoords = [
     new THREE.Vector3(-4.5, 0.08, 0.5),
     new THREE.Vector3(-2.3, -0.1, 0.15),
@@ -1302,10 +1495,6 @@ function initArchScene(canvas) {
   const browserBody = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.02, 0.12), vueMat);
   addWireEdges(browserBody, new THREE.BoxGeometry(1.5, 1.02, 0.12), false);
   vueG.add(browserBody);
-  const accentStripMat = new THREE.MeshBasicMaterial({ color: palette.accent });
-  const violetStripMat = new THREE.MeshBasicMaterial({ color: palette.violet });
-  themedAccentMaterials.push(accentStripMat);
-  themedVioletMaterials.push(violetStripMat);
   // Top window bar + 3 floating Vue UI cards in front of window
   const winHeader = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.11, 0.05), accentStripMat);
   winHeader.position.set(0, 0.38, 0.09);
@@ -1413,11 +1602,6 @@ function initArchScene(canvas) {
   );
   addDirectionalConduit(decoupledGroup, reqCurve1, true);
   addDirectionalConduit(decoupledGroup, resCurve1, false);
-
-  const packetMatReq = new THREE.MeshBasicMaterial({ color: palette.accent });
-  const packetMatRes = new THREE.MeshBasicMaterial({ color: palette.violet });
-  themedAccentMaterials.push(packetMatReq);
-  themedVioletMaterials.push(packetMatRes);
 
   const decoupledPackets = [];
   for (let i = 0; i < 6; i += 1) {
@@ -1685,8 +1869,8 @@ function initArchScene(canvas) {
   traceOrb.visible = false;
   rootGroup.add(traceOrb);
 
-  let activePattern = "decoupled";
-  let selectedNodeId = "laravel";
+  let activePattern = "omnichannel";
+  let selectedNodeId = "fastapi_hub";
   let hoveredNodeId = null;
 
   const trace = { running: false, progress: 0, phase: "req", lastStep: -1 };
@@ -1707,7 +1891,9 @@ function initArchScene(canvas) {
 
   window.addEventListener("portfolio:archpattern", (e) => {
     const next = e.detail?.pattern;
-    activePattern = next === "monolith" || next === "operations" ? next : "decoupled";
+    activePattern =
+      next === "decoupled" || next === "monolith" || next === "operations" ? next : "omnichannel";
+    omnichannelGroup.visible = activePattern === "omnichannel";
     decoupledGroup.visible = activePattern === "decoupled";
     monolithGroup.visible = activePattern === "monolith";
     opsGroup.visible = activePattern === "operations";
@@ -1715,7 +1901,13 @@ function initArchScene(canvas) {
     traceOrb.visible = false;
     camFocus.targetX = 0;
     const defaultNode =
-      activePattern === "decoupled" ? "laravel" : activePattern === "monolith" ? "codeigniter" : "rotaries";
+      activePattern === "omnichannel"
+        ? "fastapi_hub"
+        : activePattern === "decoupled"
+          ? "laravel"
+          : activePattern === "monolith"
+            ? "codeigniter"
+            : "rotaries";
     selectNode(defaultNode, true, false);
   });
 
@@ -1906,6 +2098,7 @@ function initArchScene(canvas) {
   };
 
   const orders = {
+    omnichannel: ["wa_dm", "wa_bridge", "fastapi_hub", "gemini_ai", "wa_ops"],
     decoupled: ["vue", "axios", "laravel", "services", "database"],
     monolith: ["adminlte", "codeigniter", "roles", "mysql"],
     operations: ["intake", "rotaries", "spreadsheet"],
@@ -1959,17 +2152,21 @@ function initArchScene(canvas) {
       if (trace.running) {
         trace.progress += dt * (trace.phase === "req" ? 0.42 : 0.5);
         const curve =
-          activePattern === "decoupled"
+          activePattern === "omnichannel"
             ? trace.phase === "req"
-              ? reqCurve1
-              : resCurve1
-            : activePattern === "monolith"
+              ? omniReqCurve
+              : omniResCurve
+            : activePattern === "decoupled"
               ? trace.phase === "req"
-                ? monoReqCurve
-                : monoResCurve
-              : trace.phase === "req"
-                ? opsFwdCurve
-                : opsAuditCurve;
+                ? reqCurve1
+                : resCurve1
+              : activePattern === "monolith"
+                ? trace.phase === "req"
+                  ? monoReqCurve
+                  : monoResCurve
+                : trace.phase === "req"
+                  ? opsFwdCurve
+                  : opsAuditCurve;
         const p = Math.min(1, trace.progress);
         curve.getPointAt(p, traceOrb.position);
         const pal = getPalette();
@@ -2028,7 +2225,17 @@ function initArchScene(canvas) {
         n.mat.emissiveIntensity += (targetGlow - n.mat.emissiveIntensity) * Math.min(1, dt * 8);
       });
 
-      if (activePattern === "decoupled") {
+      if (activePattern === "omnichannel") {
+        omniShieldOuter.rotation.z = elapsed * 0.65;
+        omniShieldInner.rotation.z = -elapsed * 0.5;
+        neuralCore.rotation.y = elapsed * 0.55;
+        neuralGyro.rotation.z = elapsed * 0.72;
+        neuralAccentRing.rotation.x = -elapsed * 0.48;
+        omniPackets.forEach((pkt) => {
+          const t = (elapsed * pkt.speed + pkt.offset) % 1;
+          pkt.curve.getPointAt(t, pkt.mesh.position);
+        });
+      } else if (activePattern === "decoupled") {
         sanctumOuter.rotation.z = elapsed * 0.65;
         sanctumInner.rotation.z = -elapsed * 0.5;
         decoupledPackets.forEach((pkt) => {

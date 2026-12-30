@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Omnichannel WhatsApp AI Hub Showcase, 3D Topology & Live Sync (`2026-12-30`)
+- Added **Omnichannel AI Hub · WhatsApp Auto-Reply, Multimodal Gemini & MCP** (`apicustom.irwansyah-saja.id`, private proprietary repo `irwansyah1998/omnichannel-mcp-hub`) as featured Entry `01` in `#work` (now 14 entries total).
+- Added a 4th interactive Three.js 3D architecture model (`01 WhatsApp AI Hub`, now the default active topology in `#architecture`) with 5 sculpted clickable nodes (`WhatsApp & Social DM`, `Baileys QR / Cloud API`, `FastAPI + SQLite WAL`, `Gemini Multimodal AI`, and `Reply, Web UI & MCP`), animated round-trip **Trace flow** simulation, hover tooltips, and inspector specs.
+- Added dedicated Architecture Panel `01` (`#whatsapp-ai-architecture`) detailing the end-to-end automated WhatsApp DM flow, 4-phase connection process, dual connection methods (**Method A: Baileys v7 QR Linked-Devices Bridge** & **Method B: Official Meta Cloud API + OAuth 2.0**), persistent SQLite WAL + pooled async I/O performance, and defense-in-depth hardening.
+- Synchronized live VPS portfolio enhancements (`https://irwansyah-saja.id/` canonical, portrait & avatar assets, and live `BackendApp` / `FrontendApp` sandbox showcase) back into the Git repository so local, GitHub, and live VPS stay 100% aligned.
+- Updated `#expertise` toolkit & interactive skill spotlight (`Python`, `FastAPI`, `Gemini AI API`, `MCP (14 Tools)`, `WhatsApp / Baileys v7`, `OAuth 2.0`, `SQLite WAL`, `Nginx HTTP/2`, `systemd`, `HMAC-SHA256`, `Circuit Breaker`, `pytest`), Ctrl+K Command Palette entries, `README.md`, `sitemap.xml`, and `scripts/validate_site.py` (14 project entries).
+
 ### Three.js 3D Web Portfolio & Skill Synchronization
 - Upgraded the static portfolio in `site/` into an elegant, modern Three.js 3D interactive web experience while preserving zero-build static hosting and zero external runtime CDN requests.
 - Vendored Three.js r172 (`site/vendor/three.module.min.js`, `site/vendor/three.core.min.js`, and MIT `site/vendor/THREE-LICENSE.txt`).

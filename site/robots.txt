@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vps.irwansyah-saja.id/sitemap.xml
+Sitemap: https://irwansyah-saja.id/sitemap.xml

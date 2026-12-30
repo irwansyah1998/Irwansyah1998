@@ -7,6 +7,8 @@
   <p><strong>Full-Stack Developer · Pragmatic Software Engineer</strong></p>
   <p>Building digital systems that solve real-world problems.</p>
   <p>
+    <a href="https://irwansyah-saja.id/">Live Portfolio</a>
+    &nbsp;·&nbsp;
     <a href="https://github.com/irwansyah1998">GitHub</a>
     &nbsp;·&nbsp;
     <a href="mailto:nigun1998@gmail.com">Email</a>
@@ -21,7 +23,7 @@
 
 **Based in Jombang, East Java, Indonesia** · **GitHub:** [@irwansyah1998](https://github.com/irwansyah1998)
 
-> **Portfolio availability:** This repository contains the portfolio source, including the interactive Three.js 3D website in [`site/`](site/). No public deployment or live website URL has been verified.
+> **Portfolio availability:** The interactive Three.js 3D website in [`site/`](site/) is live at **[irwansyah-saja.id](https://irwansyah-saja.id/)** (also aliased at `vps.irwansyah-saja.id`). Live companion deployments include the **Omnichannel AI Hub** control center ([apicustom.irwansyah-saja.id](https://apicustom.irwansyah-saja.id/)) and the **FrontendApp / BackendApp** interactive sandbox ([frontend.irwansyah-saja.id](https://frontend.irwansyah-saja.id/) / [backend.irwansyah-saja.id](https://backend.irwansyah-saja.id/)).
 
 ## Profile
 
@@ -67,21 +69,24 @@ Technologies, interactive web capabilities, and engineering areas represented in
 | Area | Technologies and concepts |
 |---|---|
 | **Frontend & Interactive 3D Web** | HTML5, CSS3, JavaScript (ES Modules), **Three.js**, **WebGL**, **GLSL Shaders**, **3D UI & Motion**, Vue.js 3, Vue CLI, Vite, Axios, Tailwind CSS, jQuery, AdminLTE, Ant Design Vue |
-| **Backend & APIs** | PHP, Laravel 10 / 11, CodeIgniter 3, REST APIs, Laravel Sanctum, Bearer tokens, OpenAPI, L5 Swagger, PHPUnit 10 |
-| **Data** | MySQL, SQLite, PostgreSQL, relational design, normalization, SQL optimization |
-| **Systems, Infrastructure & Ops** | Linux, Apache, Nginx, networking fundamentals, Cisco networking, server administration, Linux server management, technical computer support, hardware maintenance, operational data reconciliation |
+| **Backend, AI & APIs** | **Python**, **FastAPI**, **Gemini AI API**, **MCP (14 Tools)**, **WhatsApp / Baileys v7**, **OAuth 2.0**, PHP, Laravel 10 / 11, CodeIgniter 3, REST APIs, Laravel Sanctum, Bearer tokens, OpenAPI, L5 Swagger, PHPUnit 10, `pytest` |
+| **Data** | MySQL, **SQLite WAL (9 indexes)**, PostgreSQL, relational design, normalization, SQL optimization |
+| **Systems, Infrastructure & Ops** | Linux, Apache, **Nginx HTTP/2**, **systemd hardening**, networking fundamentals, Cisco networking, server administration, Linux server management, technical computer support, hardware maintenance, operational data reconciliation |
 | **Mobile exploration** | Flutter, Dart, Android, iOS *(exploration / concepts)* |
 | **Desktop & multi-runtime research** | Rust, Tauri, Electron, Node.js, IPC / FFI *(ongoing research)* |
-| **Architecture & practice** | MVC, decoupled SPA + API, API contracts, OpenAPI specs, role-based access, data integrity & traceability, security by design, accessible & reduced-motion UI, performance and maintainability |
+| **Architecture & practice** | MVC, decoupled SPA + API, API contracts, OpenAPI specs, **HMAC-SHA256 & CSRF**, **Circuit breaker & anti-flood**, role-based access, data integrity & traceability, security by design, accessible & reduced-motion UI, performance and maintainability |
 
 ## Selected work
 
 Projects are labeled by what can be verified. A public source repository is not a claim that a project is currently deployed; ideas and operational workflows are not described as finished software.
 
-### Public source
+### Live production & public source
 
 | Project | Focus | Status |
 |---|---|---|
+| [**Omnichannel AI Hub** · WhatsApp Auto-Reply & MCP](https://apicustom.irwansyah-saja.id/) | Live Python FastAPI + Node 20 Baileys v7 + Multimodal Gemini AI system handling 1-on-1 WhatsApp DM auto-replies (16-turn chat memory, Images, Voice Notes), dual WhatsApp connection methods (QR Bridge + Meta Cloud API), IG/TikTok Traffic Analytics, Google Suite OAuth 2.0, and 14 MCP tools. | **Live production** on `apicustom.irwansyah-saja.id` (`43/43 pytest` passed). Source hosted in private proprietary GitHub repo (`irwansyah1998/omnichannel-mcp-hub`). |
+| [FrontendApp · Vue 3 product workspace](https://github.com/irwansyah1998/FrontendApp) | Vue 3.2.13 + Axios SPA for authenticated product management connecting to BackendApp over HTTPS/CORS. | Public source & **live sandbox** at [frontend.irwansyah-saja.id](https://frontend.irwansyah-saja.id/) (daily DB reset). |
+| [BackendApp · Laravel 10 REST API](https://github.com/irwansyah1998/BackendApp) | Laravel 10.48 REST API with Sanctum bearer-token auth, PHPUnit 10 tests, and interactive OpenAPI / L5 Swagger docs. | Public source & **live sandbox** at [backend.irwansyah-saja.id](https://backend.irwansyah-saja.id/api/documentation) (daily DB reset). |
 | [Garment company data management](https://github.com/irwansyah1998/TugasAkhir) | CodeIgniter/PHP web application for organizing business data and supporting operational workflows. | Public source verified; deployment not verified. |
 | [SiMadik · Education management](https://github.com/irwansyah1998/SiMadik) | CodeIgniter 3.1.9 school-management application; repository documentation describes attendance, administrative workflows, and WhatsApp messaging. | Public source verified. The repository has a custom restrictive license; review its terms before use. |
 
@@ -106,12 +111,17 @@ The following are **concepts, research, or projects whose implementation status 
 
 ## Architecture perspective
 
-My portfolio documents two different reference patterns—also visualized interactively in 3D inside [`site/`](site/)—not claims about currently deployed systems:
+My portfolio documents live production architectures alongside reference & operational patterns—all visualized interactively in 3D inside [`site/`](site/):
 
-1. **Vue 3 + Laravel REST API:** a Vue single-page application communicates through Axios with a Laravel API; Sanctum protects routes, application services handle business logic, and OpenAPI/L5 Swagger describes the API.
-2. **CodeIgniter 3 + MySQL:** a server-rendered MVC application keeps routing, session-based authentication, role checks (`Admin`, `Promosi`, `Manager`, `Staff`), application logic, and persistence within one application boundary.
+1. **Omnichannel AI Hub · WhatsApp Auto-Reply, Connection Process & Methods (Live Production):**
+   - **Connection Method A — Baileys v7 QR Bridge (Node 20):** Connects personal WhatsApp via *Linked Devices* QR pairing (`makeCacheableSignalKeyStore` in `chmod 700` `wa-auth/`), bound strictly to `127.0.0.1:8091` with internal Bearer auth. Filters strictly for 1-on-1 DMs (`@s.whatsapp.net` / `@lid`, skipping `@g.us`, `@newsletter`, and `@broadcast`), unwraps ephemeral/view-once and quoted replies, downloads Image/Voice Note buffers (`<= 4 MB`), and enforces per-sender anti-flood (`6 msg/30s`).
+   - **Connection Method B — Official Cloud API & OAuth 2.0:** Meta Graph `v21.0` webhooks validated by constant-time `X-Hub-Signature-256` HMAC-SHA256, plus 1-click OAuth 2.0 with auto-refresh for Instagram Insights, TikTok Open API v2 stats/videos, and Google Workspace (Gmail, Calendar, Drive, Sheets, Docs, Tasks, YouTube).
+   - **End-to-End Message Flow:** Inbound DM (Text, Image, Voice Note OGG/Opus, Quote) → Bridge/Webhook Validation → FastAPI Orchestrator + Persistent SQLite WAL (9 indexes, 16-turn chat memory, zero raw base64 persisted) → Gemini Interactions API (`v1beta/interactions`, inline `image` & `audio/ogg`, 120s circuit breaker `gemini-4-hydrogen` → `gemini-3.5-flash-lite`) → Live Delivery via `reply_jid` + Web Control Center (`apicustom.irwansyah-saja.id`), WhatsApp admin slash commands, IG/TikTok Traffic Analytics, and 14 MCP tools.
+2. **Vue 3 + Laravel REST API (Live Sandbox):** a Vue single-page application communicates through Axios with a Laravel API; Sanctum protects routes, application services handle business logic, and OpenAPI/L5 Swagger describes the API.
+3. **CodeIgniter 3 + MySQL (Reference Monolith):** a server-rendered MVC application keeps routing, session-based authentication, role checks (`Admin`, `Promosi`, `Manager`, `Staff`), application logic, and persistence within one application boundary.
+4. **PT AKM · 8 Rotary Workflow (Operational Process):** real manufacturing data workflow documented separately from completed software.
 
-The right choice depends on the requirements: separating the interface and API can support independent development, while a monolith can keep a defined workflow simpler to operate. Both require deliberate attention to data integrity, access boundaries, and maintainability.
+The right choice depends on the requirements: combining a local Node.js WebSocket bridge with a hardened Python FastAPI orchestrator lets personal WhatsApp DMs coexist cleanly with official Cloud APIs and MCP tooling; separating Vue and Laravel supports independent UI/API work; while a monolith keeps a defined internal workflow compact. All require deliberate attention to security boundaries, data integrity, and maintainability.
 
 ## Education
 

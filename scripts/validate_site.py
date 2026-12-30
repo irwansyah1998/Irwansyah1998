@@ -136,6 +136,10 @@ def main() -> int:
         SITE / "robots.txt",
         SITE / "sitemap.xml",
         SITE / "site.webmanifest",
+        SITE / "assets" / "indra-portrait.png",
+        SITE / "assets" / "indra-portrait.webp",
+        SITE / "assets" / "indra-avatar.png",
+        SITE / "assets" / "indra-avatar.webp",
     )
     for asset in required_vendor_files:
         if not asset.is_file() or asset.stat().st_size == 0:
@@ -202,8 +206,10 @@ def main() -> int:
         errors.append("Missing command palette dialog.")
     if not parser.has_project_modal:
         errors.append("Missing project details modal dialog.")
-    if len(parser.project_statuses) != 11:
-        errors.append(f"Expected 11 project entries, found {len(parser.project_statuses)}.")
+    if len(parser.project_statuses) != 14:
+        errors.append(f"Expected 14 project entries, found {len(parser.project_statuses)}.")
+    if "sandbox-showcase" not in parser.ids:
+        errors.append("Missing #sandbox-showcase section.")
     if any(not status for status in parser.project_statuses):
         errors.append("Every project entry needs an explicit data-status.")
 
